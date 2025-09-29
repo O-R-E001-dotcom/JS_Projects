@@ -1,0 +1,38 @@
+ 
+.gen { 
+    font-family: Arial, sans-serif; 
+    margin: 20px; 
+    /* background:#b9c5c7;  */
+    padding: 1rem;
+    background-image: linear-gradient(45deg,#31506b 1%,#82a7c7 40%, rgb(221, 221, 228));
+}
+
+h1 { 
+    text-align: center; 
+}
+
+input, select { 
+    margin: 5px; 
+    padding: 8px; 
+}
+
+button { 
+    margin: 5px; 
+    padding: 8px 15px; 
+    border: none; border-radius: 5px; 
+    cursor: pointer; 
+}
+
+#logoutBtn { 
+    float:right; 
+    background:#804943; 
+    color:white; 
+}
+
+.menu-item { 
+    background:white; 
+    padding:10px; 
+    margin:10px 0; 
+    border-radius:5px; 
+    box-shadow: 0 0 5px rgba(0,0,0,0.1); 
+}
