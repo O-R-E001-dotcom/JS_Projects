@@ -67,6 +67,8 @@
     document.getElementById("logoutBtn").addEventListener("click", function() {
       localStorage.removeItem("isStaffLoggedIn");
       alert("Logged out successfully!");
-      window.location.href = "index.html";
+      window.location.href = "landingPage.html";
     });
     displayMenu();
+
+    
