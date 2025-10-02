@@ -1,12 +1,16 @@
 
     // Load menu or defaults
     let menuItems = JSON.parse(localStorage.getItem("menuItems")) || [
-      {name: "Cappuccino", price: 3.5, description: "Rich espresso with steamed milk", category: "Drinks"},
-      {name: "Milkshake", price: 7000, description: "Milky drink", category: "Drinks"},
-      {name: "Rice and Chicken", price: 9000, description: "Delicious basmati rice with Chicken", category: "Food"},
-      {name: "Pasta", price: 12000, description: "Creamy Alfredo pasta", category: "Food"},
-      {name: "Velvet Cake", price: 2500, description: "Classic velvet cake", category: "Desserts"},
-      {name: "Brownie", price: 2850, description: "Chocolate fudge brownie", category: "Desserts"}
+      {
+        name: "Cappuccino", 
+        price: 3.5, 
+        description: "Rich espresso with steamed milk", 
+        category: "Drinks", 
+        image:"images/cappuccino.jpg"},
+      {name: "Milkshake", price: 7000, description: "Milky drink", category: "Drinks", image:"images/milkshake.jpg"},
+      {name: "Rice and Chicken", price: 9000, description: "Delicious basmati rice with Chicken", category: "Food", image:"images/rice.jpg"},
+      {name: "Pasta", price: 12000, description: "Creamy Alfredo pasta", category: "Food", image:"images/pasta.jpg"},
+      {name: "Velvet Cake", price: 2500, description: "Classic velvet cake", category: "Desserts", image:"images/cake.jpg"},
     ];
 
     let cartData = localStorage.getItem("cart")
@@ -17,20 +21,30 @@
     function displayMenu() {
       let menuDiv = document.getElementById("menu");
       menuDiv.innerHTML = "";
+
       let filteredItems = menuItems.filter(item =>
         (currentCategory === "All" || item.category === currentCategory) &&
         item.name.toLowerCase().includes(searchQuery.toLowerCase())
       );
 
-      filteredItems.forEach((item, index) => {
-        menuDiv.innerHTML += `
-          <div class="menu-item">
-            <b>${item.name}</b> - #${item.price} <br>
-            ${item.description} <br>
-            <button onclick="addToCart(${menuItems.indexOf(item)})">Add to Cart</button>
-          </div>
-        `;
-      });
+    filteredItems.forEach(item => {
+    // Create a card container
+      let card = document.createElement("div");
+      card.classList.add("menu-card");
+
+    // Fill card with content
+      card.innerHTML = `
+        <img src="${item.image}" alt="${item.name}" width="150">
+        <h3>${item.name}</h3>
+        <p>${item.description}</p>
+        <p><strong>₦${item.price}</strong></p>
+        <button onclick="addToCart('${item.name}')">Add to Cart</button>
+      `;
+
+      // Append card to menu container
+      menuDiv.appendChild(card);
+    });
+    
       if (filteredItems.length === 0) {
         menuDiv.innerHTML = "<p>No items match your search.</p>";
       }
@@ -63,7 +77,7 @@
         cartDiv.innerHTML += `
           <p>
             ${item.name} - #${item.price.toFixed(2)}
-            <button  class= "myBtn" onclick="removeFromCart(${i})">Remove</button>
+            <button  class= "resetBtn" onclick="removeFromCart(${i})">Remove</button>
           </p>
         `;
       });

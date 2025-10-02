@@ -1,11 +1,36 @@
-    .gen { 
+   body {
+    background: url(./pic1.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+   }
+   
+   .gen { 
         font-family: Arial, sans-serif; 
         margin: 20px; 
         padding: 1rem;
-        background:#f0e4e4; }
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        /* background:#f0e4e4;  */
+        
+    }
 
-    .h1 { 
-        text-align: center; 
+    .header {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        column-gap: 0.5rem;
+    }
+
+    .header h1 { 
+        font-size: 50px; 
+        float: left;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: rgb(112, 207, 161);
+     
     }
 
     #logoutBtn { 
@@ -18,9 +43,20 @@
         cursor: pointer; 
     }
 
+    #searchBar { 
+        display: block; 
+        margin: 0 auto 20px auto; 
+        padding: 8px; 
+        width: 60%;
+        border:1 px solid #ccc;
+        border-radius:5px; 
+    }
+
     #filters { 
         text-align: center; 
         margin: 20px 0; 
+        padding: 5PX;
+        font-size: 45px;
     }
 
     #filters button { 
@@ -36,27 +72,46 @@
         color: white; 
     }
 
-    #searchBar { 
-        display: block; 
-        margin: 0 auto 20px auto; 
-        padding: 8px; 
-        width: 60%;
-        border:1 px solid #ccc;
-        border-radius:5px; 
-    }
+    
     .menu-item { 
         background:white; 
-        padding: 10px;
+        padding: 20px;
         margin: 10px; 
         border-radius:5px; 
         box-shadow: 0 0 5px rgba(0,0,0,0.1); 
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        font-style: oblique;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
     }
 
+    .menu-card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 10px;
+        margin: 10px;
+        text-align: center;
+        width: 200px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        /* display: flex;
+        flex-direction: row; */
+    }
+
+    .menu-card img {
+        max-width: 75%;
+        border-radius: 6px;
+    }
+
+
     #cart { 
-        background: white; 
+        background: rgb(242, 227, 199); 
         padding: 15px; 
         margin-top: 20px; 
         border-radius: 5px; 
+        color: rgb(19, 2, 2);
     }
 
     #cartIcon { 
@@ -65,6 +120,7 @@
         margin: 15px; 
         font-size: 24px; 
         cursor: pointer; 
+        
     }
 
     #cartCount { 
@@ -79,11 +135,35 @@
         border-radius: 50%; 
     }
 
-    .myBtn {
+    #cartBtn {
+        margin-top: 5px;
+        padding: 3PX;
+        background-color: rgb(195, 182, 166);
+        color: white;
+    }
+
+    .resetBtn {
         margin-left: 10px; 
         background: #e74c3c; 
         color: white; 
         border: none; 
         padding: 2px 6px; 
         cursor: pointer;
+    }
+
+    .checkout {
+        font-size: 20px;
+        margin-top: 6px;
+        padding: 10px;
+    }
+
+    .checkout input {
+        padding: 10px;
+    }
+
+    .checkout button {
+        padding: 9px;
+        background-color: rgb(223, 198, 168);
+        border-radius: 3px;
+        color: white;
     }
